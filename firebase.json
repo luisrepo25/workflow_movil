@@ -1,0 +1,21 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "workflow-846ad",
+                    "appId": "1:231644425224:android:9fa01dc63a78f73c3ef5bd",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "workflow-846ad",
+                    "configurations": {
+                        "android": "1:231644425224:android:9fa01dc63a78f73c3ef5bd"
+                    }
+                }
+            }
+        }
+    }
+}
