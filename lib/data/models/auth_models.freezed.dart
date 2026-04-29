@@ -195,6 +195,7 @@ RefreshTokenRequestDto _$RefreshTokenRequestDtoFromJson(
 
 /// @nodoc
 mixin _$RefreshTokenRequestDto {
+  @JsonKey(name: 'refreshToken')
   String get refreshToken => throw _privateConstructorUsedError;
 
   /// Serializes this RefreshTokenRequestDto to a JSON map.
@@ -214,7 +215,7 @@ abstract class $RefreshTokenRequestDtoCopyWith<$Res> {
     $Res Function(RefreshTokenRequestDto) then,
   ) = _$RefreshTokenRequestDtoCopyWithImpl<$Res, RefreshTokenRequestDto>;
   @useResult
-  $Res call({String refreshToken});
+  $Res call({@JsonKey(name: 'refreshToken') String refreshToken});
 }
 
 /// @nodoc
@@ -256,7 +257,7 @@ abstract class _$$RefreshTokenRequestDtoImplCopyWith<$Res>
   ) = __$$RefreshTokenRequestDtoImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String refreshToken});
+  $Res call({@JsonKey(name: 'refreshToken') String refreshToken});
 }
 
 /// @nodoc
@@ -288,12 +289,15 @@ class __$$RefreshTokenRequestDtoImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$RefreshTokenRequestDtoImpl implements _RefreshTokenRequestDto {
-  const _$RefreshTokenRequestDtoImpl({required this.refreshToken});
+  const _$RefreshTokenRequestDtoImpl({
+    @JsonKey(name: 'refreshToken') required this.refreshToken,
+  });
 
   factory _$RefreshTokenRequestDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$RefreshTokenRequestDtoImplFromJson(json);
 
   @override
+  @JsonKey(name: 'refreshToken')
   final String refreshToken;
 
   @override
@@ -333,13 +337,15 @@ class _$RefreshTokenRequestDtoImpl implements _RefreshTokenRequestDto {
 }
 
 abstract class _RefreshTokenRequestDto implements RefreshTokenRequestDto {
-  const factory _RefreshTokenRequestDto({required final String refreshToken}) =
-      _$RefreshTokenRequestDtoImpl;
+  const factory _RefreshTokenRequestDto({
+    @JsonKey(name: 'refreshToken') required final String refreshToken,
+  }) = _$RefreshTokenRequestDtoImpl;
 
   factory _RefreshTokenRequestDto.fromJson(Map<String, dynamic> json) =
       _$RefreshTokenRequestDtoImpl.fromJson;
 
   @override
+  @JsonKey(name: 'refreshToken')
   String get refreshToken;
 
   /// Create a copy of RefreshTokenRequestDto
@@ -356,9 +362,13 @@ AuthResponseDto _$AuthResponseDtoFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$AuthResponseDto {
+  @JsonKey(name: 'accessToken')
   String get accessToken => throw _privateConstructorUsedError;
+  @JsonKey(name: 'refreshToken')
   String get refreshToken => throw _privateConstructorUsedError;
+  @JsonKey(name: 'tokenType')
   String get tokenType => throw _privateConstructorUsedError;
+  @JsonKey(name: 'expiresIn')
   int get expiresIn => throw _privateConstructorUsedError;
   UserInfoDto get user => throw _privateConstructorUsedError;
 
@@ -380,10 +390,10 @@ abstract class $AuthResponseDtoCopyWith<$Res> {
   ) = _$AuthResponseDtoCopyWithImpl<$Res, AuthResponseDto>;
   @useResult
   $Res call({
-    String accessToken,
-    String refreshToken,
-    String tokenType,
-    int expiresIn,
+    @JsonKey(name: 'accessToken') String accessToken,
+    @JsonKey(name: 'refreshToken') String refreshToken,
+    @JsonKey(name: 'tokenType') String tokenType,
+    @JsonKey(name: 'expiresIn') int expiresIn,
     UserInfoDto user,
   });
 
@@ -459,10 +469,10 @@ abstract class _$$AuthResponseDtoImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String accessToken,
-    String refreshToken,
-    String tokenType,
-    int expiresIn,
+    @JsonKey(name: 'accessToken') String accessToken,
+    @JsonKey(name: 'refreshToken') String refreshToken,
+    @JsonKey(name: 'tokenType') String tokenType,
+    @JsonKey(name: 'expiresIn') int expiresIn,
     UserInfoDto user,
   });
 
@@ -521,10 +531,10 @@ class __$$AuthResponseDtoImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$AuthResponseDtoImpl implements _AuthResponseDto {
   const _$AuthResponseDtoImpl({
-    required this.accessToken,
-    required this.refreshToken,
-    required this.tokenType,
-    required this.expiresIn,
+    @JsonKey(name: 'accessToken') required this.accessToken,
+    @JsonKey(name: 'refreshToken') required this.refreshToken,
+    @JsonKey(name: 'tokenType') required this.tokenType,
+    @JsonKey(name: 'expiresIn') required this.expiresIn,
     required this.user,
   });
 
@@ -532,12 +542,16 @@ class _$AuthResponseDtoImpl implements _AuthResponseDto {
       _$$AuthResponseDtoImplFromJson(json);
 
   @override
+  @JsonKey(name: 'accessToken')
   final String accessToken;
   @override
+  @JsonKey(name: 'refreshToken')
   final String refreshToken;
   @override
+  @JsonKey(name: 'tokenType')
   final String tokenType;
   @override
+  @JsonKey(name: 'expiresIn')
   final int expiresIn;
   @override
   final UserInfoDto user;
@@ -593,10 +607,10 @@ class _$AuthResponseDtoImpl implements _AuthResponseDto {
 
 abstract class _AuthResponseDto implements AuthResponseDto {
   const factory _AuthResponseDto({
-    required final String accessToken,
-    required final String refreshToken,
-    required final String tokenType,
-    required final int expiresIn,
+    @JsonKey(name: 'accessToken') required final String accessToken,
+    @JsonKey(name: 'refreshToken') required final String refreshToken,
+    @JsonKey(name: 'tokenType') required final String tokenType,
+    @JsonKey(name: 'expiresIn') required final int expiresIn,
     required final UserInfoDto user,
   }) = _$AuthResponseDtoImpl;
 
@@ -604,12 +618,16 @@ abstract class _AuthResponseDto implements AuthResponseDto {
       _$AuthResponseDtoImpl.fromJson;
 
   @override
+  @JsonKey(name: 'accessToken')
   String get accessToken;
   @override
+  @JsonKey(name: 'refreshToken')
   String get refreshToken;
   @override
+  @JsonKey(name: 'tokenType')
   String get tokenType;
   @override
+  @JsonKey(name: 'expiresIn')
   int get expiresIn;
   @override
   UserInfoDto get user;
@@ -631,6 +649,7 @@ mixin _$UserInfoDto {
   String get id => throw _privateConstructorUsedError;
   String get nombre => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
+  @JsonKey(name: 'roleName')
   String get roleName => throw _privateConstructorUsedError;
   String? get departmentId => throw _privateConstructorUsedError;
 
@@ -655,7 +674,7 @@ abstract class $UserInfoDtoCopyWith<$Res> {
     String id,
     String nombre,
     String email,
-    String roleName,
+    @JsonKey(name: 'roleName') String roleName,
     String? departmentId,
   });
 }
@@ -722,7 +741,7 @@ abstract class _$$UserInfoDtoImplCopyWith<$Res>
     String id,
     String nombre,
     String email,
-    String roleName,
+    @JsonKey(name: 'roleName') String roleName,
     String? departmentId,
   });
 }
@@ -781,7 +800,7 @@ class _$UserInfoDtoImpl implements _UserInfoDto {
     required this.id,
     required this.nombre,
     required this.email,
-    required this.roleName,
+    @JsonKey(name: 'roleName') required this.roleName,
     this.departmentId,
   });
 
@@ -795,6 +814,7 @@ class _$UserInfoDtoImpl implements _UserInfoDto {
   @override
   final String email;
   @override
+  @JsonKey(name: 'roleName')
   final String roleName;
   @override
   final String? departmentId;
@@ -842,7 +862,7 @@ abstract class _UserInfoDto implements UserInfoDto {
     required final String id,
     required final String nombre,
     required final String email,
-    required final String roleName,
+    @JsonKey(name: 'roleName') required final String roleName,
     final String? departmentId,
   }) = _$UserInfoDtoImpl;
 
@@ -856,6 +876,7 @@ abstract class _UserInfoDto implements UserInfoDto {
   @override
   String get email;
   @override
+  @JsonKey(name: 'roleName')
   String get roleName;
   @override
   String? get departmentId;

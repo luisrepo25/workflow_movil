@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:logger/logger.dart';
 import '../services/auth_service.dart';
@@ -24,6 +26,17 @@ class AuthRepository {
   void _loadCachedAuth() {
     _cachedAccessToken = _prefs.getString(Environment.accessTokenKey);
     _cachedRefreshToken = _prefs.getString(Environment.refreshTokenKey);
+    final userJson = _prefs.getString(Environment.userInfoKey);
+    if (userJson != null) {
+      try {
+        _cachedUser = User.fromJson(jsonDecode(userJson));
+      } catch (e) {
+        _logger.e('Error loading cached user', error: e);
+      }
+    }
+    _logger.i(
+      'Loaded cached auth: ${isAuthenticated ? 'Authenticated (access_len: ${_cachedAccessToken?.length})' : 'Not Authenticated'}',
+    );
   }
 
   String? get accessToken => _cachedAccessToken;
@@ -43,6 +56,10 @@ class AuthRepository {
       _cachedAccessToken = response.accessToken;
       _cachedRefreshToken = response.refreshToken;
 
+      _logger.d(
+        'Tokens received: access_len=${_cachedAccessToken?.length}, refresh_len=${_cachedRefreshToken?.length}',
+      );
+
       // Cache tokens
       await _prefs.setString(Environment.accessTokenKey, response.accessToken);
       await _prefs.setString(
@@ -60,6 +77,12 @@ class AuthRepository {
       );
 
       _cachedUser = user;
+
+      // Cache user info
+      await _prefs.setString(
+        Environment.userInfoKey,
+        jsonEncode(user.toJson()),
+      );
 
       return user;
     } catch (e) {
@@ -96,6 +119,13 @@ class AuthRepository {
       );
 
       _cachedUser = user;
+
+      // Cache user info
+      await _prefs.setString(
+        Environment.userInfoKey,
+        jsonEncode(user.toJson()),
+      );
+
       return user;
     } catch (e) {
       _logger.e('AuthRepository.refreshToken error', error: e);

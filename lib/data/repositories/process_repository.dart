@@ -13,7 +13,10 @@ class ProcessRepository {
   ProcessRepository({required ProcessService processService})
     : _processService = processService;
 
-  Future<List<ProcessInstance>> listProcesses(String accessToken) async {
+  Future<List<ProcessInstance>> listProcesses(
+    String accessToken, {
+    Future<String?> Function()? onUnauthorized,
+  }) async {
     try {
       _logger.i('ProcessRepository.listProcesses');
 
@@ -25,6 +28,14 @@ class ProcessRepository {
 
       return _cachedProcesses!;
     } catch (e) {
+      if (e is ApiException && e.statusCode == 401 && onUnauthorized != null) {
+        _logger.w('Unauthorized error (401) in listProcesses. Attempting token refresh...');
+        final newToken = await onUnauthorized();
+        if (newToken != null) {
+          _logger.i('Token refreshed successfully. Retrying listProcesses...');
+          return listProcesses(newToken);
+        }
+      }
       _logger.e('ProcessRepository.listProcesses error', error: e);
       rethrow;
     }
@@ -32,8 +43,9 @@ class ProcessRepository {
 
   Future<ProcessInstance> getProcessDetail(
     String processInstanceId,
-    String accessToken,
-  ) async {
+    String accessToken, {
+    Future<String?> Function()? onUnauthorized,
+  }) async {
     try {
       _logger.i('ProcessRepository.getProcessDetail - id: $processInstanceId');
 
@@ -52,6 +64,14 @@ class ProcessRepository {
 
       return process;
     } catch (e) {
+      if (e is ApiException && e.statusCode == 401 && onUnauthorized != null) {
+        _logger.w('Unauthorized error (401) in getProcessDetail. Attempting token refresh...');
+        final newToken = await onUnauthorized();
+        if (newToken != null) {
+          _logger.i('Token refreshed successfully. Retrying getProcessDetail...');
+          return getProcessDetail(processInstanceId, newToken);
+        }
+      }
       _logger.e('ProcessRepository.getProcessDetail error', error: e);
       rethrow;
     }
@@ -59,8 +79,9 @@ class ProcessRepository {
 
   Future<ProcessHistory> getProcessHistory(
     String processInstanceId,
-    String accessToken,
-  ) async {
+    String accessToken, {
+    Future<String?> Function()? onUnauthorized,
+  }) async {
     try {
       _logger.i('ProcessRepository.getProcessHistory - id: $processInstanceId');
 
@@ -69,7 +90,7 @@ class ProcessRepository {
         accessToken,
       );
 
-      return ProcessHistory(
+      final history = ProcessHistory(
         processInstanceId: dto.processInstanceId,
         historial: dto.historial
             .map(
@@ -90,7 +111,17 @@ class ProcessRepository {
             )
             .toList(),
       );
+
+      return history;
     } catch (e) {
+      if (e is ApiException && e.statusCode == 401 && onUnauthorized != null) {
+        _logger.w('Unauthorized error (401) in getProcessHistory. Attempting token refresh...');
+        final newToken = await onUnauthorized();
+        if (newToken != null) {
+          _logger.i('Token refreshed successfully. Retrying getProcessHistory...');
+          return getProcessHistory(processInstanceId, newToken);
+        }
+      }
       _logger.e('ProcessRepository.getProcessHistory error', error: e);
       rethrow;
     }
