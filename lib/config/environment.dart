@@ -1,6 +1,7 @@
 class Environment {
-  static const String apiBaseUrl = 'http://192.168.100.63:8080';
-
+  //static const String apiBaseUrl = 'http://[IP_ADDRESS]';
+  static const String apiBaseUrl = 'https://workflow-core.duckdns.org';
+  // https://workflow-core.duckdns.org
   // Auth Endpoints
   static const String loginEndpoint = '/api/auth/login';
   static const String refreshTokenEndpoint = '/api/auth/refresh';

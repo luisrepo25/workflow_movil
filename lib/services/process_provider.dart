@@ -33,7 +33,13 @@ final processListProvider = FutureProvider<List<ProcessInstance>>((ref) async {
     throw Exception('Access token not available');
   }
 
-  return repository.listProcesses(token);
+  return repository.listProcesses(
+    token!,
+    onUnauthorized: () async {
+      await ref.read(authProvider.notifier).refreshToken();
+      return ref.read(accessTokenProvider);
+    },
+  );
 });
 
 // Process Detail Provider
@@ -53,7 +59,14 @@ final processDetailProvider = FutureProvider.family<ProcessInstance, String>((
     throw Exception('Access token not available');
   }
 
-  return repository.getProcessDetail(processId, token);
+  return repository.getProcessDetail(
+    processId,
+    token!,
+    onUnauthorized: () async {
+      await ref.read(authProvider.notifier).refreshToken();
+      return ref.read(accessTokenProvider);
+    },
+  );
 });
 
 // Process History Provider
@@ -73,5 +86,12 @@ final processHistoryProvider = FutureProvider.family<ProcessHistory, String>((
     throw Exception('Access token not available');
   }
 
-  return repository.getProcessHistory(processId, token);
+  return repository.getProcessHistory(
+    processId,
+    token!,
+    onUnauthorized: () async {
+      await ref.read(authProvider.notifier).refreshToken();
+      return ref.read(accessTokenProvider);
+    },
+  );
 });

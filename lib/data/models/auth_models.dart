@@ -16,8 +16,9 @@ class LoginRequestDto with _$LoginRequestDto {
 
 @freezed
 class RefreshTokenRequestDto with _$RefreshTokenRequestDto {
-  const factory RefreshTokenRequestDto({required String refreshToken}) =
-      _RefreshTokenRequestDto;
+  const factory RefreshTokenRequestDto({
+    @JsonKey(name: 'refreshToken') required String refreshToken,
+  }) = _RefreshTokenRequestDto;
 
   factory RefreshTokenRequestDto.fromJson(Map<String, dynamic> json) =>
       _$RefreshTokenRequestDtoFromJson(json);
@@ -26,10 +27,10 @@ class RefreshTokenRequestDto with _$RefreshTokenRequestDto {
 @freezed
 class AuthResponseDto with _$AuthResponseDto {
   const factory AuthResponseDto({
-    required String accessToken,
-    required String refreshToken,
-    required String tokenType,
-    required int expiresIn,
+    @JsonKey(name: 'accessToken') required String accessToken,
+    @JsonKey(name: 'refreshToken') required String refreshToken,
+    @JsonKey(name: 'tokenType') required String tokenType,
+    @JsonKey(name: 'expiresIn') required int expiresIn,
     required UserInfoDto user,
   }) = _AuthResponseDto;
 
@@ -43,7 +44,7 @@ class UserInfoDto with _$UserInfoDto {
     required String id,
     required String nombre,
     required String email,
-    required String roleName,
+    @JsonKey(name: 'roleName') required String roleName,
     String? departmentId,
   }) = _UserInfoDto;
 
